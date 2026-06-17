@@ -1,0 +1,14 @@
+{
+  "name": "finance-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "concurrently --names \"BACKEND,EXPO\" --prefix-colors \"green,cyan\" --kill-others-on-fail \"npm run backend\" \"npm run mobile\"",
+    "backend": "cd backend && npm run dev",
+    "mobile": "cd mobile && npx expo start",
+    "stop-db": "brew services stop mongodb-community"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Shohoj Hishab",
+    "slug": "finance-tracker",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#0D0D1A"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.financetracker.app"
+    },
+    "android": {
+      "package": "com.financetracker.app"
+    },
+    "plugins": [
+      "expo-secure-store"
+    ]
+  }
+}
