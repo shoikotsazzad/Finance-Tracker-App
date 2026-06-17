@@ -3,15 +3,23 @@ const path = require('path');
 
 const config = getDefaultConfig(__dirname);
 
-// Exclude everything inside node_modules from the file-change watcher.
-// Metro still resolves packages from there — it just won't open 36k file watchers.
+const nodeModulesPath = path.resolve(__dirname, 'node_modules');
+
+// Metro's NodeWatcher opens one file descriptor per watched file.
+// With 36,000+ files in node_modules this crashes macOS (EMFILE).
+// Blocking node_modules from the HasteMap eliminates those watchers.
+// npm packages still resolve correctly via nodeModulesPaths (Node resolution
+// algorithm — no HasteMap needed for regular require/import statements).
 config.resolver.blockList = [
   new RegExp(
-    `^${path.resolve(__dirname, 'node_modules').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\/\\..*`
+    '^' + nodeModulesPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\/.*$'
   ),
 ];
 
-// Limit parallel workers → fewer simultaneous file handles
+// Explicit resolution path so Metro can still find and bundle packages
+config.resolver.nodeModulesPaths = [nodeModulesPath];
+
+// Fewer workers = fewer concurrent file handles during initial scan
 config.maxWorkers = 2;
 
 module.exports = config;
